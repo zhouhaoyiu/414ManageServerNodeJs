@@ -1,7 +1,7 @@
 const Koa = require('koa');
-const router = require('koa-router')();
+const router = new (require('koa-router'))();
 const app = new Koa()
-const mysql = require('mysql');
+const mysql = require('mysql2');
 const cors = require('koa2-cors');
 app.use(cors());
 
@@ -16,7 +16,7 @@ router.get('/login', (ctx, next) => {
   let connection = mysql.createConnection({
     host: 'localhost',
     user: 'root',
-    password: 'Zbw574601!!!',
+    password: process.env.DB_PASSWORD,
     database: '414'
   });
 
